@@ -1,0 +1,71 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #3a9d4d 40%, #3498db 60%);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#arena {
+  position: relative;
+  width: 800px;
+  height: 300px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 20px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+#player, #enemy {
+  position: absolute;
+  bottom: 20px;
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+#player { background-color: #2ecc71; left: 50px; }
+#enemy { background-color: #c0392b; left: 670px; }
+
+#enemy-name {
+  position: absolute;
+  bottom: 90px;
+  font-weight: bold;
+  color: red;
+  font-size: 18px;
+  text-shadow: 1px 1px 2px black;
+}
+
+#health-bars { display: flex; justify-content: space-between; width: 800px; margin-top: 15px; }
+.health-container { width: 380px; }
+.health-label { font-weight: bold; margin-bottom: 4px; font-size: 16px; text-align: center; text-shadow: 1px 1px 3px #000; }
+.health-bar { width: 100%; height: 25px; background-color: rgba(255,255,255,0.2); border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 5px rgba(0,0,0,0.4);}
+.health-inner { height: 100%; width: 100%; background: linear-gradient(90deg,#27ae60,#2ecc71); transition: width 0.3s ease;}
+#enemy-health-inner { background: linear-gradient(90deg,#e74c3c,#c0392b); }
+
+#level-display { margin-top: 15px; font-size: 22px; font-weight: bold; text-align: center; text-shadow: 1px 1px 3px #000; }
+
+#instructions { margin-top: 20px; background: rgba(0,0,0,0.4); padding: 15px; border-radius: 10px; box-shadow: 0 0 12px rgba(0,0,0,0.7);}
+#instructions ul { list-style: none; padding-left: 0; }
+#instructions li { margin-bottom: 6px; font-size: 16px; }
+
+#cooldown-timer { margin-top: 6px; font-size: 16px; text-align: center; font-weight: bold; color: #f1c40f; }
+#fight-log { width: 800px; height: 140px; margin-top: 20px; background-color: rgba(0,0,0,0.35); border-radius: 10px; overflow-y: auto; padding: 10px; font-size: 14px; line-height: 1.3; box-shadow: inset 0 0 10px rgba(0,0,0,0.7); }
+
+#storyline-overlay { position: fixed; top:0; left:0; width:100vw; height:100vh; background: linear-gradient(to bottom right,#3498db,#3a9d4d); color:white; display:flex; flex-direction:column; justify-content:center; align-items:center; font-size:28px; font-weight:600; text-align:center; padding:30px; z-index:15;}
+#storyline-overlay.hidden { display:none; }
+
+#game-over-overlay { position:fixed; top:0; left:0; width:100vw; height:100vh; background: rgba(20,20,20,0.85); display:flex; flex-direction:column; justify-content:center; align-items:center; color:#e74c3c; font-size:48px; font-weight:bold; z-index:20;}
+#game-over-overlay.hidden { display:none; }
+
+button { padding:12px 30px; font-size:18px; font-weight:bold; margin:5px; border:none; border-radius:10px; cursor:pointer;}
+#choose-special{background-color:#f39c12; color:white;} 
+#choose-heal{background-color:#27ae60; color:white;} 
+#reset-btn{background-color:#c0392b;color:white;}

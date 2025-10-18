@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Battle Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Storyline & Choice -->
+<div id="storyline-overlay">
+  Enemy is littering! You confront him... Prepare to fight!<br><br>
+  <button id="choose-special">Special Ability (F)</button>
+  <button id="choose-heal">Health Regen (H)</button>
+</div>
+
+<!-- Game Container -->
+<div id="game-container">
+  <div id="arena"></div>
+
+  <div id="health-bars">
+    <div class="health-container">
+      <div class="health-label">Player Health</div>
+      <div class="health-bar"><div id="player-health-inner" class="health-inner"></div></div>
+    </div>
+    <div class="health-container">
+      <div class="health-label">Enemy Health</div>
+      <div class="health-bar"><div id="enemy-health-inner" class="health-inner"></div></div>
+    </div>
+  </div>
+
+  <div id="level-display">Level 1</div>
+
+  <div id="instructions">
+    <h3>Controls</h3>
+    <ul>
+      <li><b>W</b> - Move Up</li>
+      <li><b>S</b> - Move Down</li>
+      <li><b>A</b> - Move Left</li>
+      <li><b>D</b> - Move Right</li>
+      <li><b>P</b> - Punch (10 damage)</li>
+      <li><b>K</b> - Kick (15 damage)</li>
+      <li><b>B</b> - Block (reduce next damage by half)</li>
+      <li><b>F</b> - Special Ability (30 damage, 10s cooldown)</li>
+      <li><b>H</b> - Health Regen (once per game, restores 50%)</li>
+    </ul>
+  </div>
+
+  <div id="cooldown-timer">Special Ready</div>
+  <div id="fight-log"></div>
+</div>
+
+<!-- Game Over Overlay -->
+<div id="game-over-overlay" class="hidden">
+  <div>You Died!</div>
+  <button id="reset-btn">Play Again</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
